@@ -1,0 +1,8 @@
+.hallmark/
+_preview.html
+_design/
+*.crt
+*.heic
+*.HEIC
+Thumbs.db
+desktop.ini

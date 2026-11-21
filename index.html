@@ -3,1503 +3,1309 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Muhammed Ansheed | Michelin-Trained Demi Chef de Partie</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <title>Chef Ansheed | Michelin-Trained Demi Chef de Partie</title>
+    <meta name="description" content="Chef Ansheed, Michelin-trained Demi Chef de Partie cooking in Abu Dhabi at Sand and Koal, the Michelin Guide restaurant at Emirates Palace.">
+    <meta property="og:title" content="Chef Ansheed | Michelin-Trained Demi Chef de Partie">
+    <meta property="og:description" content="Demi Chef de Partie at Sand and Koal, the Michelin Guide restaurant inside Emirates Palace, Abu Dhabi.">
+    <meta property="og:type" content="profile">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Archivo:wght@400;500&family=Archivo+Narrow:wght@500&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --gold: #D4AF37;
-            --gold-light: #F4E4BC;
-            --dark: #0a0a0a;
-            --red: #E63946;
-            --orange: #F4A261;
-            --cream: #FFF8E7;
-            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-            --gradient-gold: linear-gradient(135deg, #D4AF37 0%, #FFD700 50%, #B8860B 100%);
+        /* Hallmark · shape: bento grid · genre: editorial · theme: Formwork · job: hire · draw: 3599b8
+         * hero: index · nav: masthead · footer: statement · imagery: photographs, user photos · signature: the work as the hero's lead · formwork: cast pour, safety orange, hard shadow, zero radius
+         * axes: mid/display-condensed/warm · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+        /* Hallmark · pre-emit critique: P5 H4 E5 S4 R5 V4 · weakest: S, a generic fine-dining bio could carry these words; fixed by leading the hero with the Michelin kitchen as the lead fact */
+        /* Hallmark · waive 38iii · theme accent is the signature · chef name keeps its mark */
+        @import url("./tokens.css");
+        @import url("./base.css");
+
+        /* Hallmark · page · Formwork (Cast pour) */
+        h1, h2, h3 {
+            text-transform: uppercase;
+            font-weight: 700;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
+        .container {
+            width: 100%;
+            max-width: var(--container);
+            margin-inline: auto;
+            padding-inline: var(--gutter);
             box-sizing: border-box;
         }
 
+        html {
+            scrollbar-color: var(--color-accent) var(--color-paper);
+        }
+
+        /* ---------- Atmosphere · measured grid ground ---------- */
         body {
-            font-family: 'Montserrat', sans-serif;
-            background: var(--dark);
-            color: white;
-            overflow-x: hidden;
+            background-color: var(--color-paper);
+            background-image:
+                linear-gradient(color-mix(in oklab, var(--color-ink) 4%, transparent) var(--rule-hair), transparent var(--rule-hair)),
+                linear-gradient(90deg, color-mix(in oklab, var(--color-ink) 4%, transparent) var(--rule-hair), transparent var(--rule-hair));
+            background-size: 96px 96px;
         }
 
-        h1, h2, h3 {
-            font-family: 'Playfair Display', serif;
-        }
-
-        /* Particle Background */
-        #particles {
-            position: fixed;
+        /* ---------- Navigation · masthead ---------- */
+        .masthead {
+            position: sticky;
             top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 1;
+            z-index: var(--z-sticky-nav);
+            background: var(--color-paper);
+            border-bottom: var(--rule-bar) solid var(--color-ink);
+            padding-block: var(--space-sm);
         }
-
-        .particle {
-            position: absolute;
-            width: 4px;
-            height: 4px;
-            background: var(--gold);
-            border-radius: 50%;
-            opacity: 0.6;
-            animation: float 15s infinite;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
-            10% { opacity: 0.6; }
-            90% { opacity: 0.6; }
-            100% { transform: translateY(-100vh) translateX(100px); }
-        }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            padding: 20px 50px;
+        .masthead-inner {
+            max-width: var(--container);
+            margin-inline: auto;
+            padding-inline: var(--gutter);
+            box-sizing: border-box;
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            z-index: 1000;
-            background: rgba(10, 10, 10, 0.9);
-            backdrop-filter: blur(10px);
-            border-bottom: 2px solid var(--gold);
+            justify-content: center;
+            gap: var(--space-lg);
         }
-
-        .logo {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.8rem;
-            font-weight: 900;
-            background: var(--gradient-gold);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 30px;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: white;
+        .masthead-wordmark {
+            font-family: var(--font-display);
+            font-weight: var(--display-weight);
+            font-size: calc(var(--text-md) * 2.2);
+            line-height: 1.05;
+            letter-spacing: var(--tracking-display);
+            text-transform: uppercase;
+            color: var(--color-ink);
             text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s;
-            position: relative;
+            text-underline-offset: 0.16em;
+        }
+        .masthead-action {
+            font-family: var(--font-body);
+            font-weight: 500;
+            font-size: var(--text-sm);
+            line-height: 1.5;
+            color: var(--color-ink);
+            text-decoration: underline;
+            text-underline-offset: 0.16em;
+            white-space: nowrap;
+        }
+        .masthead-action:hover {
+            color: var(--color-accent);
         }
 
-        .nav-links a:hover {
-            color: var(--gold);
-            transform: translateY(-2px);
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--gold);
-            transition: width 0.3s;
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        /* Hero Section */
+        /* ---------- Hero · index posture ---------- */
         .hero {
-            height: 100vh;
+            position: relative;
+            z-index: var(--z-base);
+            min-height: calc(100svh);
             display: flex;
             align-items: center;
             justify-content: center;
             text-align: center;
-            position: relative;
-            overflow: hidden;
-            background: radial-gradient(circle at center, #1a1a2e 0%, #0a0a0a 100%);
+            padding-block: var(--space-2xl);
+            background-color: var(--color-ink);
+            background-image:
+                linear-gradient(180deg, color-mix(in oklab, var(--color-ink) 88%, transparent) 0%, color-mix(in oklab, var(--color-ink) 62%, transparent) 44%, color-mix(in oklab, var(--color-ink) 96%, transparent) 100%),
+                url("images/sand-koal.jpg");
+            background-size: cover, cover;
+            background-position: center, center;
+            color: var(--color-paper);
         }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: conic-gradient(from 0deg, transparent, var(--gold), transparent 30%);
-            animation: rotate 10s linear infinite;
-            opacity: 0.1;
+        .hero-inner {
+            max-width: var(--container);
+            margin-inline: auto;
+            padding-inline: var(--gutter);
+            box-sizing: border-box;
         }
-
-        @keyframes rotate {
-            100% { transform: rotate(360deg); }
-        }
-
-        .hero-content {
-            z-index: 10;
-            position: relative;
-        }
-
         .hero h1 {
-            font-size: clamp(3rem, 8vw, 6rem);
-            font-weight: 900;
-            margin-bottom: 20px;
-            background: var(--gradient-gold);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: shimmer 3s infinite;
-        }
-
-        @keyframes shimmer {
-            0%, 100% { filter: brightness(1); }
-            50% { filter: brightness(1.3); }
-        }
-
-        .hero .subtitle {
-            font-size: 1.5rem;
-            color: var(--gold-light);
-            margin-bottom: 10px;
-            font-weight: 300;
-            letter-spacing: 5px;
+            font-family: var(--font-display);
+            font-weight: var(--display-weight);
+            font-size: var(--text-display);
+            line-height: 1.05;
+            letter-spacing: var(--tracking-display);
             text-transform: uppercase;
+            color: var(--color-paper);
+            max-width: 20ch;
+            overflow-wrap: break-word;
+            min-width: 0;
+            text-shadow: 0 2px 0 color-mix(in oklab, var(--color-ink) 55%, transparent);
         }
-
-        .hero .tagline {
-            font-size: 1.2rem;
-            color: #aaa;
-            margin-bottom: 40px;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
+        .hero h1 .accent {
+            color: var(--color-accent);
         }
-
-        .cta-buttons {
+        .hero .lede {
+            font-family: var(--font-body);
+            font-weight: 400;
+            font-size: var(--text-lead);
+            line-height: 1.45;
+            max-width: 52ch;
+            margin-block: var(--space-md) 0;
+            color: color-mix(in oklab, var(--color-paper) 86%, transparent);
+        }
+        .hero-actions {
             display: flex;
-            gap: 20px;
+            gap: var(--space-md);
             justify-content: center;
             flex-wrap: wrap;
+            margin-block: var(--space-2xl) 0;
+        }
+        .hero-meta {
+            margin-block: var(--space-xl) 0;
+            font-family: var(--font-body);
+            font-weight: 400;
+            font-size: var(--text-sm);
+            line-height: 1.5;
+            color: color-mix(in oklab, var(--color-paper) 72%, transparent);
+        }
+        .hero .btn--ghost,
+        .ink-band .btn--ghost {
+            color: var(--color-paper);
+        }
+        .ink-band .btn--ghost:hover {
+            color: var(--color-accent);
         }
 
+        /* ---------- Buttons (one primary, one secondary) ---------- */
         .btn {
-            padding: 15px 40px;
-            border: none;
-            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 48px;
+            padding-block: var(--space-md);
+            padding-inline: var(--space-lg);
+            border: 2px solid var(--color-ink);
+            border-radius: 0;
+            background: var(--color-paper-2);
+            color: var(--color-ink);
+            font-family: var(--font-display);
             font-weight: 700;
-            cursor: pointer;
-            transition: all 0.3s;
+            font-size: var(--text-sm);
+            line-height: 1.6;
+            letter-spacing: var(--tracking-display);
             text-transform: uppercase;
-            letter-spacing: 2px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .btn-primary {
-            background: var(--gradient-gold);
-            color: var(--dark);
-            border-radius: 50px;
-        }
-
-        .btn-primary:hover {
-            transform: scale(1.05);
-            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.4);
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: var(--gold);
-            border: 2px solid var(--gold);
-            border-radius: 50px;
-        }
-
-        .btn-secondary:hover {
-            background: var(--gold);
-            color: var(--dark);
-            transform: scale(1.05);
-        }
-
-        .michelin-badge {
-            display: inline-block;
-            margin-top: 30px;
-            padding: 10px 30px;
-            background: rgba(212, 175, 55, 0.2);
-            border: 1px solid var(--gold);
-            border-radius: 50px;
-            font-size: 0.9rem;
-            color: var(--gold);
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
-            50% { box-shadow: 0 0 0 20px rgba(212, 175, 55, 0); }
-        }
-
-        /* Section Styles */
-        section {
-            padding: 100px 50px;
-            position: relative;
-            z-index: 10;
-        }
-
-        .section-title {
-            font-size: clamp(2rem, 5vw, 3.5rem);
-            text-align: center;
-            margin-bottom: 60px;
-            background: var(--gradient-gold);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            position: relative;
-        }
-
-        .section-title::after {
-            content: '';
-            display: block;
-            width: 100px;
-            height: 4px;
-            background: var(--gradient-gold);
-            margin: 20px auto;
-            border-radius: 2px;
-        }
-
-        /* About Section */
-        .about {
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-        }
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-            align-items: center;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .about-image {
-            position: relative;
-            border-radius: 20px;
-            overflow: hidden;
-            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.3);
-        }
-
-        .about-image img {
-            width: 100%;
-            height: 500px;
-            object-fit: cover;
-            transition: transform 0.5s;
-        }
-
-        .about-image:hover img {
-            transform: scale(1.1);
-        }
-
-        .about-text h3 {
-            font-size: 2rem;
-            margin-bottom: 20px;
-            color: var(--gold);
-        }
-
-        .about-text p {
-            line-height: 1.8;
-            color: #ccc;
-            margin-bottom: 20px;
-            font-size: 1.1rem;
-        }
-
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 30px;
-            margin-top: 40px;
-        }
-
-        .stat-item {
-            text-align: center;
-            padding: 20px;
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 15px;
-            border: 1px solid rgba(212, 175, 55, 0.3);
-            transition: all 0.3s;
-        }
-
-        .stat-item:hover {
-            transform: translateY(-10px);
-            background: rgba(212, 175, 55, 0.1);
-            border-color: var(--gold);
-        }
-
-        .stat-number {
-            font-size: 2.5rem;
-            font-weight: 800;
-            color: var(--gold);
-            display: block;
-        }
-
-        .stat-label {
-            font-size: 0.9rem;
-            color: #aaa;
-            margin-top: 5px;
-        }
-
-        /* Timeline / Experience */
-        .experience {
-            background: var(--dark);
-        }
-
-        .timeline {
-            max-width: 1000px;
-            margin: 0 auto;
-            position: relative;
-        }
-
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 4px;
-            height: 100%;
-            background: var(--gradient-gold);
-            border-radius: 2px;
-        }
-
-        .timeline-item {
-            display: flex;
-            justify-content: flex-end;
-            padding-right: 30px;
-            position: relative;
-            margin-bottom: 80px;
-            width: 50%;
-        }
-
-        .timeline-item:nth-child(even) {
-            justify-content: flex-start;
-            padding-right: 0;
-            padding-left: 30px;
-            margin-left: 50%;
-        }
-
-        .timeline-content {
-            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(102, 126, 234, 0.1));
-            padding: 30px;
-            border-radius: 20px;
-            border: 1px solid rgba(212, 175, 55, 0.3);
-            max-width: 400px;
-            position: relative;
-            transition: all 0.3s;
-        }
-
-        .timeline-content:hover {
-            transform: scale(1.05);
-            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.2);
-            border-color: var(--gold);
-        }
-
-        .timeline-content::before {
-            content: '';
-            position: absolute;
-            width: 20px;
-            height: 20px;
-            background: var(--gold);
-            border-radius: 50%;
-            top: 30px;
-        }
-
-        .timeline-item:nth-child(odd) .timeline-content::before {
-            right: -40px;
-        }
-
-        .timeline-item:nth-child(even) .timeline-content::before {
-            left: -40px;
-        }
-
-        .timeline-date {
-            color: var(--gold);
-            font-weight: 700;
-            margin-bottom: 10px;
-            font-size: 0.9rem;
-        }
-
-        .timeline-title {
-            font-size: 1.3rem;
-            margin-bottom: 10px;
-            color: white;
-        }
-
-        .timeline-company {
-            color: var(--orange);
-            font-weight: 600;
-            margin-bottom: 15px;
-        }
-
-        .timeline-desc {
-            color: #aaa;
-            line-height: 1.6;
-            font-size: 0.95rem;
-        }
-
-        .timeline-img {
-            width: 100%;
-            height: 150px;
-            object-fit: cover;
-            border-radius: 10px;
-            margin-bottom: 15px;
-            border: 2px solid var(--gold);
-        }
-
-        /* Special Feature: Sand & Koal & Chef Jack */
-        .featured-section {
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .featured-section::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,215,0,0.1)" stroke-width="0.5"/></svg>');
-            background-size: 100px 100px;
-            opacity: 0.3;
-        }
-
-        .featured-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-            max-width: 1200px;
-            margin: 0 auto;
-            align-items: center;
-            position: relative;
-            z-index: 10;
-        }
-
-        .featured-image {
-            position: relative;
-            border-radius: 20px;
-            overflow: hidden;
-            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
-        }
-
-        .featured-image img {
-            width: 100%;
-            height: 500px;
-            object-fit: cover;
-            transition: transform 0.5s;
-        }
-
-        .featured-image:hover img {
-            transform: scale(1.1);
-        }
-
-        .featured-badge {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            background: var(--gradient-gold);
-            color: var(--dark);
-            padding: 10px 25px;
-            border-radius: 50px;
-            font-weight: 800;
-            font-size: 0.9rem;
-            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
-        }
-
-        .featured-content h2 {
-            font-size: 2.5rem;
-            margin-bottom: 20px;
-            color: var(--gold);
-        }
-
-        .featured-content h3 {
-            font-size: 1.5rem;
-            color: var(--orange);
-            margin-bottom: 20px;
-        }
-
-        .featured-content p {
-            line-height: 1.8;
-            color: #ddd;
-            margin-bottom: 20px;
-            font-size: 1.1rem;
-        }
-
-        .chef-highlight {
-            background: rgba(255, 255, 255, 0.1);
-            padding: 25px;
-            border-radius: 15px;
-            border-left: 4px solid var(--gold);
-            margin-top: 30px;
-        }
-
-        .chef-highlight h4 {
-            color: var(--gold);
-            margin-bottom: 10px;
-            font-size: 1.2rem;
-        }
-
-        .chef-highlight p {
-            color: #ccc;
-            font-size: 1rem;
-        }
-
-        /* Skills Section */
-        .skills {
-            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
-        }
-
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .skill-card {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(212, 175, 55, 0.2);
-            border-radius: 20px;
-            padding: 40px;
-            text-align: center;
-            transition: all 0.3s;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .skill-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
-            transition: left 0.5s;
-        }
-
-        .skill-card:hover::before {
-            left: 100%;
-        }
-
-        .skill-card:hover {
-            transform: translateY(-10px);
-            border-color: var(--gold);
-            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.2);
-        }
-
-        .skill-icon {
-            font-size: 3rem;
-            margin-bottom: 20px;
-        }
-
-        .skill-card h3 {
-            font-size: 1.3rem;
-            margin-bottom: 15px;
-            color: var(--gold);
-        }
-
-        .skill-card p {
-            color: #aaa;
-            line-height: 1.6;
-        }
-
-        .skill-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 20px;
-            justify-content: center;
-        }
-
-        .tag {
-            background: rgba(212, 175, 55, 0.2);
-            color: var(--gold);
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 600;
-        }
-
-        /* Gallery Section */
-        .gallery {
-            background: var(--dark);
-        }
-
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .gallery-item {
-            position: relative;
-            border-radius: 15px;
-            overflow: hidden;
-            height: 300px;
+            text-decoration: none;
+            white-space: nowrap;
             cursor: pointer;
-            border: 2px solid transparent;
-            transition: all 0.3s;
+            transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+        }
+        .btn:hover {
+            background: var(--color-ink);
+            color: var(--color-paper);
+        }
+        .btn--primary {
+            background: var(--color-accent);
+            border-color: var(--color-accent-deep);
+            color: var(--color-accent-ink);
+            box-shadow: 0 3px 0 var(--color-accent-deep);
+        }
+        .btn--primary:hover {
+            box-shadow: 0 5px 0 var(--color-accent-deep);
+        }
+        .btn--primary:active {
+            transform: translateY(3px);
+            box-shadow: 0 0 0 var(--color-accent-deep);
+        }
+        .btn--ghost {
+            background: transparent;
+            border-color: transparent;
+            box-shadow: none;
+            text-decoration: underline;
+            text-underline-offset: 0.16em;
+        }
+        .btn--ghost:hover {
+            background: transparent;
+            color: var(--color-accent);
+            box-shadow: none;
         }
 
-        .gallery-item:hover {
-            border-color: var(--gold);
-            transform: scale(1.05);
-            z-index: 10;
+        /* ---------- Sections ---------- */
+        section {
+            position: relative;
+            z-index: var(--z-base);
+            padding-block: var(--section-gap);
+            scroll-margin-top: 5.5rem;
+        }
+        section + section {
+            border-top: var(--rule-hair) solid var(--color-rule);
+        }
+        .band {
+            background: var(--color-paper-2);
+            padding-block: var(--section-gap-s);
+        }
+        .ink-band {
+            background-color: var(--color-ink);
+            background-image: repeating-linear-gradient(
+                135deg,
+                color-mix(in oklab, var(--color-paper) 9%, transparent) 0 2px,
+                transparent 2px 16px
+            );
+            color: var(--color-paper);
+        }
+        .ink-band h2, .ink-band h3 {
+            color: var(--color-paper);
+        }
+        .section-head {
+            margin-block-end: var(--space-md);
+        }
+        .section-head::after {
+            content: "";
+            display: block;
+            width: 4.5rem;
+            height: 6px;
+            margin-block-start: var(--space-md);
+            background: var(--color-accent);
         }
 
-        .gallery-item img {
+        h2 {
+            font-family: var(--font-display);
+            font-weight: var(--display-weight);
+            font-size: var(--text-section);
+            line-height: 1.05;
+            letter-spacing: var(--tracking-display);
+            text-transform: uppercase;
+            color: var(--color-ink);
+            max-width: 30ch;
+            overflow-wrap: break-word;
+            min-width: 0;
+        }
+        h3 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: var(--text-title);
+            line-height: 1.2;
+            letter-spacing: var(--tracking-display);
+            color: var(--color-ink);
+            max-width: 40ch;
+            overflow-wrap: break-word;
+            min-width: 0;
+        }
+
+        .section-body {
+            margin-block-start: var(--space-2xl);
+        }
+        .section-body p + p {
+            margin-block-start: var(--space-md);
+        }
+
+        /* ---------- Plates (cards) ---------- */
+        .plate {
+            background: var(--color-plate);
+            border: var(--rule-bar) solid var(--color-ink);
+            box-shadow: var(--shadow-card);
+            border-radius: 0;
+        }
+
+        /* ---------- Photos ---------- */
+        .photo {
+            display: block;
             width: 100%;
+            height: auto;
+            outline: var(--rule-bar) solid var(--color-ink);
+            outline-offset: -2px;
+        }
+
+        /* ---------- Work rows (index) ---------- */
+        .work-list {
+            display: grid;
+            gap: 0;
+        }
+        .work-row {
+            display: grid;
+            grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+            gap: var(--space-lg);
+            align-items: start;
+            padding-block: var(--space-lg);
+            border-top: var(--rule-hair) solid var(--color-rule);
+        }
+        .work-row:first-child {
+            border-top: none;
+        }
+        .work-row--text {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        .work-row .plate {
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+        }
+        .work-row .plate .photo {
             height: 100%;
             object-fit: cover;
-            transition: transform 0.5s;
         }
-
-        .gallery-item:hover img {
-            transform: scale(1.2);
+        .work-row h3 {
+            margin-block-end: var(--space-xs);
         }
-
-        .gallery-overlay {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
-            padding: 20px;
-            transform: translateY(100%);
-            transition: transform 0.3s;
+        .work-line {
+            font-family: var(--font-body);
+            font-weight: 500;
+            font-size: var(--text-sm);
+            line-height: 1.5;
+            color: var(--color-muted);
+            margin-block-end: var(--space-sm);
         }
-
-        .gallery-item:hover .gallery-overlay {
-            transform: translateY(0);
-        }
-
-        .gallery-overlay h4 {
-            color: var(--gold);
-            font-size: 1.1rem;
-        }
-
-        .gallery-overlay p {
-            color: #aaa;
-            font-size: 0.9rem;
-        }
-
-        /* Achievements */
-        .achievements {
-            background: linear-gradient(135deg, #232526 0%, #414345 100%);
-        }
-
-        .achievements-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 30px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .achievement-card {
-            background: rgba(0, 0, 0, 0.3);
-            border: 1px solid rgba(212, 175, 55, 0.3);
-            border-radius: 20px;
-            padding: 30px;
-            display: flex;
-            gap: 20px;
-            align-items: start;
-            transition: all 0.3s;
-        }
-
-        .achievement-card:hover {
-            transform: translateX(10px);
-            border-color: var(--gold);
-            background: rgba(212, 175, 55, 0.1);
-        }
-
-        .achievement-icon {
-            font-size: 2.5rem;
-            flex-shrink: 0;
-        }
-
-        .achievement-content h3 {
-            color: var(--gold);
-            margin-bottom: 10px;
-            font-size: 1.2rem;
-        }
-
-        .achievement-content p {
-            color: #aaa;
+        .work-row p {
+            font-family: var(--font-body);
+            font-weight: 400;
+            font-size: var(--text-md);
             line-height: 1.6;
-            font-size: 0.95rem;
+            color: var(--color-ink-2);
         }
 
-        /* Contact Section */
-        .contact {
-            background: linear-gradient(135deg, #000000 0%, #434343 100%);
-            text-align: center;
+        /* ---------- Grids & cards ---------- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: var(--gap-columns);
         }
-
-        .contact-info {
-            display: flex;
-            justify-content: center;
-            gap: 50px;
-            flex-wrap: wrap;
-            margin-top: 40px;
-        }
-
-        .contact-item {
+        .card {
+            background: var(--color-plate);
+            border: var(--rule-bar) solid var(--color-ink);
+            border-top: 6px solid var(--color-accent);
+            box-shadow: var(--shadow-card);
+            border-radius: 0;
+            padding: var(--space-lg);
             display: flex;
             flex-direction: column;
-            align-items: center;
-            gap: 10px;
+            transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
         }
-
-        .contact-item .icon {
-            font-size: 2rem;
-            color: var(--gold);
+        .card:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 9px 9px 0 var(--color-ink);
         }
-
-        .contact-item a {
-            color: white;
-            text-decoration: none;
-            font-size: 1.1rem;
-            transition: color 0.3s;
+        .card .photo {
+            transition: filter var(--dur-short) var(--ease-out);
         }
-
-        .contact-item a:hover {
-            color: var(--gold);
+        .card:hover .photo {
+            filter: saturate(1.08) contrast(1.04);
         }
-
-        .social-links {
-            display: flex;
-            gap: 20px;
-            justify-content: center;
-            margin-top: 40px;
+        .card .photo {
+            margin-block-end: var(--space-md);
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
         }
-
-        .social-links a {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: rgba(212, 175, 55, 0.2);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--gold);
-            font-size: 1.3rem;
-            transition: all 0.3s;
-            border: 1px solid var(--gold);
-        }
-
-        .social-links a:hover {
-            background: var(--gold);
-            color: var(--dark);
-            transform: translateY(-5px);
-        }
-
-        /* Footer */
-        footer {
-            background: #000;
-            padding: 30px;
+        .card-plaque {
+            margin-block-end: var(--space-md);
+            aspect-ratio: 4 / 3;
+            display: grid;
+            place-content: center;
+            justify-items: center;
+            gap: var(--space-md);
+            padding: var(--space-lg);
             text-align: center;
-            border-top: 2px solid var(--gold);
+            background: var(--color-ink);
+            color: var(--color-paper);
+            border: var(--rule-hair) solid var(--color-ink);
+        }
+        .card-plaque svg {
+            width: 3.25rem;
+            height: auto;
+            color: var(--color-accent);
+        }
+        .card-plaque p {
+            margin: 0;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: var(--text-lg);
+            line-height: 1.15;
+            text-wrap: balance;
+        }
+
+        /* ---------- Own restaurants ---------- */
+        .own-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: var(--gap-columns);
+            align-items: start;
+        }
+
+        /* ---------- Upcoming ---------- */
+        .upcoming-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: var(--gap-columns);
+        }
+        .upcoming-menu {
+            max-width: 26rem;
+            margin-block-start: var(--space-2xl);
+            margin-inline: auto;
+        }
+
+        /* ---------- Chefs ---------- */
+        .chefs-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: var(--gap-columns);
+        }
+        .chef {
+            margin: 0;
+        }
+        .chef .photo {
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+        }
+        .chef-name {
+            margin-block-start: var(--space-xs);
+            padding-block-start: var(--space-xs);
+            border-top: var(--rule-bar) solid var(--color-accent);
+            font-family: var(--font-body);
+            font-weight: 500;
+            font-size: var(--text-sm);
+            line-height: 1.5;
+            color: var(--color-ink);
+        }
+        .mentor {
+            margin-block-start: var(--space-2xl);
+        }
+
+        /* ---------- Gallery ---------- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: var(--gap-columns);
+        }
+        .gallery-item {
             position: relative;
-            z-index: 10;
+            margin: 0;
+        }
+        .gallery-item .photo {
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+        }
+        .gallery-cap {
+            margin-block-start: var(--space-xs);
+            font-family: var(--font-body);
+            font-weight: 400;
+            font-size: var(--text-sm);
+            line-height: 1.5;
+            color: var(--color-muted);
         }
 
-        footer p {
-            color: #666;
+        /* ---------- Achievements ---------- */
+        .ach-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: var(--gap-columns);
         }
 
-        /* Responsive */
-        @media (max-width: 768px) {
-            .about-grid,
-            .featured-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .timeline::before {
-                left: 20px;
-            }
-            
-            .timeline-item,
-            .timeline-item:nth-child(even) {
-                width: 100%;
-                margin-left: 0;
-                padding-left: 50px;
-                padding-right: 0;
-                justify-content: flex-start;
-            }
-            
-            .timeline-item:nth-child(odd) .timeline-content::before,
-            .timeline-item:nth-child(even) .timeline-content::before {
-                left: -35px;
-            }
-            
-            nav {
-                padding: 15px 20px;
-            }
-            
-            .nav-links {
-                display: none;
-            }
-            
-            section {
-                padding: 60px 20px;
-            }
+        /* ---------- About ---------- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: var(--space-lg);
+            align-items: start;
+        }
+        .about-grid--text {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        .about-photo {
+            position: relative;
+        }
+        .about-photo .photo {
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: var(--space-md);
+            margin-block-start: var(--space-2xl);
+        }
+        .stat {
+            text-align: left;
+        }
+        .stat-num {
+            display: block;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: var(--text-display-s);
+            line-height: 1;
+            color: var(--color-ink);
+            font-variant-numeric: tabular-nums;
+        }
+        .stat-label {
+            display: block;
+            margin-block-start: var(--space-xs);
+            font-family: var(--font-body);
+            font-weight: 400;
+            font-size: var(--text-sm);
+            line-height: 1.5;
+            color: var(--color-muted);
         }
 
-        /* Scroll animations */
-        .reveal {
-            opacity: 0;
-            transform: translateY(50px);
-            transition: all 0.8s;
+        /* ---------- Contact (close) ---------- */
+        .contact-inner {
+            max-width: 44rem;
+            margin-inline: auto;
         }
-
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 10px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: var(--dark);
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: var(--gold);
-            border-radius: 5px;
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: var(--gold-light);
-        }
-
-        /* Chef Colleagues Panel */
-        .chef-colleagues {
-            margin-top: 20px;
-        }
-        .chef-layer {
+        .contact-actions {
             display: flex;
-            gap: 12px;
-            margin-bottom: 12px;
+            gap: var(--space-md);
+            justify-content: flex-start;
+            flex-wrap: wrap;
+            margin-block: var(--space-2xl) 0;
+        }
+
+        /* ---------- Footer · statement ---------- */
+        footer {
+            position: relative;
+            z-index: var(--z-base);
+            padding-block: var(--space-xl);
+        }
+        footer p {
+            font-family: var(--font-body);
+            font-weight: 400;
+            font-size: var(--text-sm);
+            line-height: 1.5;
+            color: var(--color-muted);
+        }
+
+        /* ---------- Food gallery lightbox ---------- */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: var(--z-modal);
+            background-color: var(--color-ink);
+            background-image: radial-gradient(
+                color-mix(in oklab, var(--color-paper) 14%, transparent) 1px,
+                transparent 1px
+            );
+            background-size: 26px 26px;
+            display: flex;
+            align-items: center;
             justify-content: center;
         }
-        .chef-avatar {
-            width: 70px;
-            height: 70px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid var(--gold);
-            transition: transform 0.3s, box-shadow 0.3s;
+        .lightbox-panel {
+            position: relative;
+            margin: auto;
+            width: min(92vw, 72rem);
+            max-height: 84vh;
+            display: flex;
+            flex-direction: column;
+            background: var(--color-ink);
+            color: var(--color-paper);
+            border: var(--rule-bar) solid var(--color-paper);
+            box-shadow: var(--shadow-card);
         }
-        .chef-avatar:hover {
-            transform: scale(1.1);
-            box-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+        .lightbox-head {
+            flex: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-md);
+            padding: var(--space-sm) var(--space-lg);
+            background: var(--color-ink);
+            border-bottom: var(--rule-bar) solid var(--color-accent);
         }
-        .chef-label {
-            font-size: 0.7rem;
-            color: var(--gold-light);
+        .lightbox-close {
+            position: static;
+            flex: none;
+        }
+        .lightbox-bar {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: var(--space-md);
+        }
+        .lightbox-title {
+            font-family: var(--font-display);
+            font-size: var(--text-lg);
+            letter-spacing: var(--tracking-display);
+            text-transform: uppercase;
+            color: var(--color-paper);
+        }
+        .lightbox-count {
+            font-family: var(--font-body);
+            font-size: var(--text-sm);
+            color: color-mix(in oklab, var(--color-paper) 70%, transparent);
+            font-variant-numeric: tabular-nums;
+        }
+        .btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        .lightbox-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: var(--gap-columns);
+            padding: var(--space-lg);
+            overflow: auto;
+            min-height: 0;
+        }
+        .lightbox-grid .gallery-item .photo {
+            aspect-ratio: 4 / 3;
+            border: var(--rule-bar) solid var(--color-paper);
+            box-shadow: var(--shadow-card);
+        }
+
+        /* ---------- Creed · the house standard ---------- */
+        .creed {
+            position: relative;
+            z-index: var(--z-base);
+            background: var(--color-accent);
+            color: var(--color-accent-ink);
+            border-block: var(--rule-bar) solid var(--color-ink);
+            padding-block: var(--space-3xl);
             text-align: center;
-            margin-top: 5px;
-            letter-spacing: 1px;
         }
-        .chef-single-img {
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid var(--gold);
-            margin-top: 15px;
-            transition: transform 0.3s, box-shadow 0.3s;
+        .creed-mark {
+            width: 72px;
+            height: 50px;
+            margin: 0 auto var(--space-lg);
+            color: var(--color-accent-ink);
         }
-        .chef-single-img:hover {
-            transform: scale(1.1);
-            box-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+        .creed-quote {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: clamp(1.75rem, 4vw + 0.75rem, 3.5rem);
+            line-height: 1.02;
+            letter-spacing: var(--tracking-display);
+            text-transform: uppercase;
+            max-width: 22ch;
+            margin-inline: auto;
+            color: var(--color-accent-ink);
+        }
+        .creed-quote .mark {
+            color: var(--color-accent-deep);
+        }
+        .creed-note {
+            margin-block-start: var(--space-lg);
+            font-family: var(--font-body);
+            font-weight: 500;
+            font-size: var(--text-sm);
+            line-height: 1.5;
+            max-width: 60ch;
+            margin-inline: auto;
+            color: color-mix(in oklab, var(--color-accent-ink) 78%, transparent);
+        }
+
+        /* ---------- Ticker · the brigade line ---------- */
+        .ticker {
+            position: relative;
+            z-index: var(--z-base);
+            overflow: hidden;
+            background: var(--color-accent);
+            border-block: var(--rule-bar) solid var(--color-ink);
+        }
+        .ticker-track {
+            display: flex;
+            width: max-content;
+            animation: ticker-scroll 36s linear infinite;
+        }
+        .ticker-group {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xl);
+            padding-block: var(--space-sm);
+            padding-inline-end: var(--space-xl);
+        }
+        .ticker-group span {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: var(--text-md);
+            color: var(--color-accent-ink);
+            white-space: nowrap;
+        }
+        .ticker:hover .ticker-track,
+        .ticker:focus-within .ticker-track {
+            animation-play-state: paused;
+        }
+        @keyframes ticker-scroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        /* ---------- Gallery · plate mosaic ---------- */
+        @media (min-width: 60.01rem) {
+            .gallery-grid {
+                grid-auto-rows: 15rem;
+            }
+            .gallery-item {
+                display: grid;
+                overflow: hidden;
+                border: var(--rule-bar) solid var(--color-ink);
+                background: var(--color-plate);
+            }
+            .gallery-item .photo {
+                aspect-ratio: auto;
+                height: 100%;
+                object-fit: cover;
+            }
+            .gallery-item:hover {
+                border-color: var(--color-accent-deep);
+            }
+            .gallery-cap {
+                position: absolute;
+                inset-inline: 0;
+                bottom: 0;
+                margin: 0;
+                padding: var(--space-xs) var(--space-sm);
+                background: var(--color-paper);
+                border-top: var(--rule-bar) solid var(--color-accent);
+                color: var(--color-ink);
+            }
+        }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 60rem) {
+            .grid, .gallery-grid, .ach-grid, .chefs-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .own-grid, .upcoming-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .work-row {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .about-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .masthead-inner {
+                gap: var(--space-md);
+            }
+            .lightbox-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        @media (max-width: 40rem) {
+            .grid, .gallery-grid, .lightbox-grid, .ach-grid, .chefs-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .stats {
+                grid-template-columns: minmax(0, 1fr);
+            }
         }
     </style>
-<base target="_blank">
 </head>
 <body>
 
-    <!-- Particle Background -->
-    <div id="particles"></div>
-
-    <!-- Navigation -->
-    <nav>
-        <div class="logo">M. Ansheed</div>
-        <ul class="nav-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#featured">Sand & Koal</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#gallery">Gallery</a></li>
-            <li><a href="#achievements">Achievements</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
+    <!-- Navigation · masthead -->
+    <nav class="masthead" aria-label="Masthead">
+        <div class="masthead-inner">
+            <a class="masthead-wordmark" href="#top">Chef Ansheed</a>
+            <a class="masthead-action" href="#contact">Enquire</a>
+        </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-content">
-            <div class="subtitle">Michelin-Trained Culinary Artist</div>
-            <h1>MUHAMMED ANSHEED</h1>
-            <p class="tagline">Demi Chef de Partie | 7+ Years UAE Luxury Hospitality | From Kerala to Michelin Guide</p>
-            <div class="cta-buttons">
-                <button class="btn btn-primary" onclick="document.getElementById('experience').scrollIntoView({behavior: 'smooth'})">View My Journey</button>
-                <button class="btn btn-secondary" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Hire Me</button>
-            </div>
-            <div class="michelin-badge">⭐ Michelin Guide Experience ⭐</div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="about">
-        <h2 class="section-title reveal">Culinary Profile</h2>
-        <div class="about-grid">
-            <div class="about-image reveal">
-                <img src="images/about-chef.jpg" alt="Chef in Action">
-            </div>
-            <div class="about-text reveal">
-                <h3>From Kerala to Michelin Stars</h3>
-                <p>Michelin-trained Commis Chef I with 7+ years of progressive UAE luxury hospitality expertise, currently executing at <strong style="color: var(--gold);">Sand & Koal (Michelin Guide)</strong> — Emirates Palace Mandarin Oriental.</p>
-                <p>Proven mastery in hot/cold kitchen production, butchery operations, and high-volume service delivery across 5-star and fine dining environments. Demonstrated leadership through independent cloud kitchen founding during COVID, managing full P&L and operations.</p>
-                <p>Seeking Demi Chef de Partie role to leverage technical excellence, team leadership capabilities, and Michelin-calibre discipline in ultra-luxury UAE properties.</p>
-                
-                <div class="stats">
-                    <div class="stat-item">
-                        <span class="stat-number">7+</span>
-                        <span class="stat-label">Years Experience</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">5</span>
-                        <span class="stat-label">Luxury Properties</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">900+</span>
-                        <span class="stat-label">Daily Covers Managed</span>
-                    </div>
+    <main>
+        <!-- Hero · index -->
+        <section class="hero" id="top">
+            <div class="hero-inner">
+                <h1>CHEF <span class="accent">ANSHEED</span></h1>
+                <p class="lede">Demi Chef de Partie, Michelin Guide kitchen</p>
+                <div class="hero-actions">
+                    <a class="btn btn--primary" href="mailto:chefanshid@gmail.com">Email me</a>
+                    <a class="btn btn--ghost" href="#work">See the work</a>
+                    <button type="button" class="btn" id="open-food-gallery">Food gallery</button>
                 </div>
+                <p class="hero-meta">Emirates Palace, Abu Dhabi, Sand and Koal, Michelin Guide</p>
+            </div>
+        </section>
+
+    <!-- Ticker · the brigade line -->
+    <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+            <div class="ticker-group">
+                <span>Michelin Guide</span>
+                <span>Emirates Palace</span>
+                <span>Sand and Koal</span>
+                <span>Demi Chef de Partie</span>
+                <span>Abu Dhabi</span>
+                <span>Taza Tawa</span>
+                <span>Bayt Al Bites</span>
+            </div>
+            <div class="ticker-group">
+                <span>Michelin Guide</span>
+                <span>Emirates Palace</span>
+                <span>Sand and Koal</span>
+                <span>Demi Chef de Partie</span>
+                <span>Abu Dhabi</span>
+                <span>Taza Tawa</span>
+                <span>Bayt Al Bites</span>
             </div>
         </div>
-    </section>
+    </div>
 
-    <!-- Experience Timeline -->
-    <section id="experience" class="experience">
-        <h2 class="section-title reveal">Professional Journey</h2>
-        <div class="timeline">
-            
-            <!-- Emirates Palace -->
-            <div class="timeline-item reveal">
-                <div class="timeline-content">
-                    <img src="images/emirates-palace.jpg" alt="Emirates Palace" class="timeline-img">
-                    <div class="timeline-date">October 2023 — Present</div>
-                    <h3 class="timeline-title">Commis Chef I</h3>
-                    <div class="timeline-company">Emirates Palace Mandarin Oriental | Sand & Koal (Michelin Guide)</div>
-                    <p class="timeline-desc">
-                        Execute precise hot and cold food preparation for 80-120 covers nightly at Michelin Guide-listed restaurant under Executive Outlet Chef Jack Jarrot. Maintain 100% HACCP compliance with zero incidents. Deliver cross-section support for 300+ weekend covers. Reduced food waste by 12% through systematic stock control.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Jumeirah Beach Hotel -->
-            <div class="timeline-item reveal">
-                <div class="timeline-content">
-                    <img src="images/jumeirah-beach.jpg" alt="Jumeirah Beach Hotel" class="timeline-img">
-                    <div class="timeline-date">2021 — 2023</div>
-                    <h3 class="timeline-title">Commis Chef</h3>
-                    <div class="timeline-company">Jumeirah Beach Hotel | Jumeirah Group (5-Star Luxury Resort)</div>
-                    <p class="timeline-desc">
-                        Executed multi-service production across breakfast (400+ covers), lunch (250+ covers), and dinner (300+ covers) buffet operations daily. Maintained stamina across 12-hour shifts. Supported $15K+ daily ingredient turnover. Collaborated with 25+ chef brigade, contributing to 4.8/5 guest satisfaction rating.
-                    </p>
-                    <div class="chef-colleagues">
-                        <div class="chef-label">COLLEAGUES I WORKED WITH</div>
-                        <div class="chef-layer">
-                            <div style="text-align:center">
-                                <img src="images/colleague-jumeirah-1.jpg" alt="Chef Colleague 1" class="chef-avatar">
-                            </div>
-                            <div style="text-align:center">
-                                <img src="images/colleague-jumeirah-2.jpg" alt="Chef Colleague 2" class="chef-avatar">
-                            </div>
-                        </div>
-                        <div class="chef-layer">
-                            <div style="text-align:center">
-                                <img src="images/colleague-jumeirah-3.jpg" alt="Chef Colleague 3" class="chef-avatar">
-                            </div>
-                            <div style="text-align:center">
-                                <img src="images/colleague-jumeirah-4.jpg" alt="Chef Colleague 4" class="chef-avatar">
-                            </div>
-                            <div style="text-align:center">
-                                <img src="images/colleague-jumeirah-5.jpg" alt="Chef Colleague 5" class="chef-avatar">
+        <!-- About -->
+        <section id="about">
+            <div class="container">
+                <h2 class="section-head">Culinary Profile</h2>
+                <div class="section-body">
+                    <div class="about-grid about-grid--text">
+                        <div>
+                            <h3>From Kerala to Michelin Stars</h3>
+                            <p>Michelin-trained Demi Chef de Partie with seven plus years in UAE luxury hospitality, cooking at Sand and Koal inside Emirates Palace.</p>
+                            <p>Mastery of hot and cold kitchen, butchery, and high-volume five star service.</p>
+                            <div class="stats">
+                                <div class="stat">
+                                    <span class="stat-num">7+</span>
+                                    <span class="stat-label">Years experience</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-num">5</span>
+                                    <span class="stat-label">Luxury properties</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-num">900+</span>
+                                    <span class="stat-label">Daily covers</span>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
+        </section>
 
-            <!-- Oaks Ibn Battuta -->
-            <div class="timeline-item reveal">
-                <div class="timeline-content">
-                    <img src="images/oaks-ibn-battuta.jpg" alt="Oaks Ibn Battuta" class="timeline-img">
-                    <div class="timeline-date">March 2020 — July 2021</div>
-                    <h3 class="timeline-title">Commis II (Promoted in 5 Months)</h3>
-                    <div class="timeline-company">Oaks Ibn Battuta Gate Hotel, Dubai</div>
-                    <p class="timeline-desc">
-                        Operated butchery section independently as sole Commis-level responsibility — rare high-trust assignment. Processed 80-100kg protein daily with zero wastage. Promoted rapidly by Executive Chef Florin for outstanding reliability and initiative during post-COVID kitchen recovery.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Black Lemon Cloud Kitchen -->
-            <div class="timeline-item reveal">
-                <div class="timeline-content">
-                    <img src="images/mandi-cuisine.jpg" alt="Mandi Cuisine" class="timeline-img">
-                    <div class="timeline-date">2020 — 2021 (COVID-19 Period)</div>
-                    <h3 class="timeline-title">Founder & Head Chef</h3>
-                    <div class="timeline-company">Black Lemon Cloud Kitchen | Kerala, India</div>
-                    <p class="timeline-desc">
-                        Founded independent cloud kitchen specializing in authentic Mandi and Arabic cuisine during global hospitality shutdown. Generated $3K+ monthly revenue. Managed complete operation: menu development, recipe standardization, food costing (18%), and quality assurance. Built 150+ regular client base.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Movenpick -->
-            <div class="timeline-item reveal">
-                <div class="timeline-content">
-                    <img src="images/movenpick.jpg" alt="Movenpick Hotel" class="timeline-img">
-                    <div class="timeline-date">2018 — 2020</div>
-                    <h3 class="timeline-title">Commis III</h3>
-                    <div class="timeline-company">Movenpick Hotel, Dubai</div>
-                    <p class="timeline-desc">
-                        Commenced UAE culinary career specializing in cold kitchen and butchery sections. Built foundational skills in meat breakdown, portioning, cold preparation, and charcuterie. Contributed to cold kitchen production for 400+ cover banqueting operations with full HACCP compliance.
-                    </p>
-                    <div style="text-align:center;">
-                        <img src="images/colleague-movenpick-1.jpg" alt="Chef Colleague" class="chef-single-img">
-                        <div class="chef-label">COLLEAGUE I WORKED WITH</div>
+        <!-- Work · employers -->
+        <section id="work">
+            <div class="container">
+                <h2 class="section-head">The Work</h2>
+                <div class="section-body">
+                    <div class="work-list">
+                        <div class="work-row">
+                            <div class="plate">
+                                <img class="photo" src="images/sand-koal.jpg" width="1200" height="900" alt="Sand and Koal restaurant at Emirates Palace">
+                            </div>
+                            <div>
+                                <h3>Sand and Koal</h3>
+                                <p class="work-line">Emirates Palace, Abu Dhabi, 2023 to present</p>
+                                <p>The Michelin Guide kitchen. Eighty to one hundred twenty covers nightly.</p>
+                            </div>
+                        </div>
+                        <div class="work-row">
+                            <div class="plate">
+                                <img class="photo" src="images/jumeirah-beach.jpg" width="1200" height="900" alt="Jumeirah Beach Hotel">
+                            </div>
+                            <div>
+                                <h3>Jumeirah Beach Hotel</h3>
+                                <p class="work-line">Jumeirah Group, Dubai, 2021 to 2023</p>
+                                <p>Five star resort kitchen, breakfast through dinner buffet service.</p>
+                            </div>
+                        </div>
+                        <div class="work-row">
+                            <div class="plate">
+                                <img class="photo" src="images/oaks-ibn-battuta.jpg" width="1200" height="900" alt="Oaks Ibn Battuta Gate Hotel">
+                            </div>
+                            <div>
+                                <h3>Oaks Ibn Battuta</h3>
+                                <p class="work-line">Gate Hotel, Dubai, 2020 to 2021</p>
+                                <p>Independent butchery at Commis level, promoted within five months.</p>
+                            </div>
+                        </div>
+                        <div class="work-row">
+                            <div class="plate">
+                                <img class="photo" src="images/movenpick.jpg" width="1200" height="900" alt="Movenpick Hotel Dubai">
+                            </div>
+                            <div>
+                                <h3>Movenpick</h3>
+                                <p class="work-line">Dubai, 2018 to 2020</p>
+                                <p>Cold kitchen and butchery foundation for a professional career.</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
+        </section>
 
-            <!-- Taza Tawa -->
-            <div class="timeline-item reveal">
-                <div class="timeline-content">
-                    <img src="images/taza-tawa.jpg" alt="Restaurant Operations" class="timeline-img">
-                    <div class="timeline-date">2015 — 2018</div>
-                    <h3 class="timeline-title">Restaurant Co-Manager & Kitchen Operations</h3>
-                    <div class="timeline-company">Taza Tawa Family Restaurant Brand | Bangalore, India (3 Outlets)</div>
-                    <p class="timeline-desc">
-                        Co-managed daily operations across 3-outlet family restaurant brand. Contributed hands-on to kitchen production and quality control across outlets generating $50K+ monthly combined revenue. Made defining decision to leave family business to pursue professional culinary career in Dubai.
-                    </p>
-                </div>
-            </div>
+    <!-- Creed · the house standard -->
+    <section class="creed" aria-label="The house standard">
+        <div class="container">
+            <svg class="creed-mark" viewBox="0 0 64 44" role="presentation" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 32c-6 0-10-4-10-9s5-9 11-8c1-6 7-9 13-9s12 3 13 9c6-1 11 3 11 8s-4 9-10 9v4H14z"></path>
+                <path d="M14 31h28"></path>
+            </svg>
+            <p class="creed-quote"><span class="mark" aria-hidden="true">&ldquo;</span>Good food<span class="mark">.</span> Good mood<span class="mark">.</span> Great day<span class="mark">.</span><span class="mark" aria-hidden="true">&rdquo;</span></p>
+            <p class="creed-note">The standard behind Taza Tawa, Bayt Al Bites, Haji Ali and Belgium Fries.</p>
         </div>
     </section>
 
-    <!-- Featured: Sand & Koal & Chef Jack -->
-    <section id="featured" class="featured-section">
-        <h2 class="section-title reveal" style="color: white;">Featured: Sand & Koal & Chef Jack Jarrot</h2>
-        <div class="featured-grid">
-            <div class="featured-image reveal">
-                <img src="images/sand-koal.jpg" alt="Sand and Koal Restaurant">
-                <div class="featured-badge">Michelin Guide Listed</div>
-            </div>
-            <div class="featured-content reveal">
-                <h2>Sand & Koal</h2>
-                <h3>Emirates Palace Mandarin Oriental, Abu Dhabi</h3>
-                <p>One of UAE's most prestigious culinary destinations, Sand & Koal is a Michelin Guide-listed restaurant that represents the pinnacle of fine dining in the Middle East. Working here has been the defining chapter of my culinary career.</p>
-                <p>Under the visionary leadership of Executive Outlet Chef Jack Jarrot, the restaurant delivers an extraordinary dining experience that blends international techniques with local flavors, serving 80-120 discerning guests nightly with impeccable standards.</p>
-                
-                <div class="chef-highlight">
-                    <h4>👨‍🍳 About Chef Jack Jarrot</h4>
-                    <p><strong>Executive Outlet Chef, Sand & Koal</strong> — A world-class culinary leader who has shaped the restaurant's Michelin-recognized identity. Chef Jack brings exceptional creativity, rigorous discipline, and an unwavering commitment to excellence. Under his mentorship, I have absorbed advanced fine dining techniques, elevating my technical execution and speed metrics by 25% within my first 6 months. His leadership style emphasizes precision, innovation, and the highest standards of kitchen brigade operations.</p>
+        <!-- Own restaurants -->
+        <section id="own" class="band">
+            <div class="container">
+                <h2 class="section-head">Own Restaurants</h2>
+                <div class="section-body">
+                    <div class="own-grid">
+                        <article class="card">
+                            <img class="photo" src="gallery/properties/TAZA%20TAWA.png" width="1200" height="900" alt="Taza Tawa restaurant frontage">
+                            <h3>Taza Tawa</h3>
+                            <p class="work-line">Own restaurant, Bangalore, 2015 to 2018</p>
+                            <p>Family brand across three outlets, co-managed before professional kitchens.</p>
+                        </article>
+                        <article class="card">
+                            <div class="card-plaque">
+                                <svg viewBox="0 0 64 44" role="presentation" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M14 32c-6 0-10-4-10-9s5-9 11-8c1-6 7-9 13-9s12 3 13 9c6-1 11 3 11 8s-4 9-10 9v4H14z"></path>
+                                    <path d="M14 31h28"></path>
+                                </svg>
+                                <p>Good food. Good mood. Great day.</p>
+                            </div>
+                            <h3>Bayt Al Bites</h3>
+                            <p class="work-line">Own restaurant</p>
+                            <p>One of my own brands, built and run alongside the brigade.</p>
+                        </article>
+                    </div>
                 </div>
             </div>
-        </div>
-        
-        <div class="featured-grid" style="margin-top: 60px;">
-            <div class="featured-content reveal" style="order: 2;">
-                <h2 style="color: var(--gold);">The Mentors Who Shaped Me</h2>
-                <p>Throughout my 7+ year journey across UAE's finest kitchens, I have had the privilege of training under world-class culinary leaders who have profoundly influenced my technique, discipline, and leadership approach.</p>
-                
-                <div class="chef-highlight">
-                    <h4>👨‍🍳 Chef Jack Jarrot</h4>
-                    <p>Executive Outlet Chef at Sand & Koal, Emirates Palace. Taught me Michelin-calibre precision, advanced plating techniques, and the discipline required for ultra-luxury service.</p>
-                </div>
-                
-                <div class="chef-highlight">
-                    <h4>👨‍🍳 Chef Florin (Dragomir Florin)</h4>
-                    <p>Executive Chef at Oaks Ibn Battuta. Recognized my potential and promoted me within 5 months. Taught me independent butchery operations and trust-based kitchen management.</p>
-                </div>
-                
-                <div class="chef-highlight">
-                    <h4>👨‍🍳 Chef Sebastian Torres & Chef Nachwan Koukach</h4>
-                    <p>Jumeirah Group culinary leaders who trained me in high-volume buffet operations, team coordination, and maintaining quality across 900+ daily covers.</p>
-                </div>
-            </div>
-            <div class="featured-image reveal" style="order: 1;">
-                <img src="images/chef-jack-jarrot.jpg" alt="Chef Jack Jarrot">
-                <div class="featured-badge">My Mentor</div>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="skills">
-        <h2 class="section-title reveal">Core Competencies</h2>
-        <div class="skills-grid">
-            <div class="skill-card reveal">
-                <div class="skill-icon">🔥</div>
-                <h3>Technical Culinary Skills</h3>
-                <p>Hot Kitchen Production, Cold Kitchen & Garde Manger, Butchery & Meat Fabrication, Fine Dining Plating, Recipe Standardization, Menu Development</p>
-                <div class="skill-tags">
-                    <span class="tag">Hot Kitchen</span>
-                    <span class="tag">Butchery</span>
-                    <span class="tag">Plating</span>
-                    <span class="tag">Mandi Cuisine</span>
+        <!-- Upcoming -->
+        <section id="upcoming">
+            <div class="container">
+                <h2 class="section-head">In Development</h2>
+                <div class="section-body">
+                    <div class="upcoming-grid">
+                        <article class="card">
+                            <h3>Haji Ali</h3>
+                            <p class="work-line">Upcoming restaurant</p>
+                        </article>
+                        <article class="card">
+                            <h3>Belgium Fries</h3>
+                            <p class="work-line">Upcoming restaurant</p>
+                        </article>
+                    </div>
+                    <div class="upcoming-menu">
+                        <img class="photo" src="gallery/properties/Upcoming%20project%20menu.jpg" width="1200" height="900" alt="Menu for the upcoming restaurants">
+                    </div>
                 </div>
             </div>
+        </section>
 
-            <div class="skill-card reveal">
-                <div class="skill-icon">⚡</div>
-                <h3>Operational Excellence</h3>
-                <p>HACCP Level 3 Certified, Food Safety & Sanitation, Allergen Control, Inventory Management, FIFO Stock Rotation, Food Costing (15-20%)</p>
-                <div class="skill-tags">
-                    <span class="tag">HACCP L3</span>
-                    <span class="tag">Food Safety</span>
-                    <span class="tag">Inventory</span>
-                    <span class="tag">Cost Control</span>
+        <!-- Featured · Sand and Koal + mentor -->
+        <section id="featured" class="band">
+            <div class="container">
+                <h2 class="section-head">Featured: Sand and Koal</h2>
+                <div class="section-body">
+                    <div class="about-grid">
+                        <div class="about-photo">
+                            <img class="photo" src="images/sand-koal.jpg" width="1200" height="900" alt="Sand and Koal restaurant">
+                        </div>
+                        <div>
+                            <h3>The Michelin Guide Kitchen</h3>
+                            <p>A Michelin Guide restaurant at the pinnacle of fine dining.</p>
+                            <p>Serving eighty to one hundred twenty guests nightly under Executive Outlet Chef Jack Jarrot.</p>
+                        </div>
+                    </div>
+                    <div class="about-grid mentor">
+                        <div class="about-photo">
+                            <img class="photo" src="images/chef-jack-jarrot.jpg" width="800" height="1000" alt="Chef Jack Jarrot, Executive Outlet Chef at Sand and Koal">
+                        </div>
+                        <div>
+                            <h3>Chef Jack Jarrot</h3>
+                            <p class="work-line">Executive Outlet Chef, Sand and Koal · my mentor</p>
+                            <p>The chef who shaped my plating standards and speed in a fine dining brigade.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
+        </section>
 
-            <div class="skill-card reveal">
-                <div class="skill-icon">👑</div>
-                <h3>Leadership & Management</h3>
-                <p>Kitchen Team Leadership, Training Junior Chefs, P&L Management, Business Operations, Entrepreneurial Initiative, Peak Pressure Performance</p>
-                <div class="skill-tags">
-                    <span class="tag">Leadership</span>
-                    <span class="tag">P&L</span>
-                    <span class="tag">Training</span>
-                    <span class="tag">Entrepreneur</span>
+        <!-- Capabilities -->
+        <section id="capabilities">
+            <div class="container">
+                <h2 class="section-head">Core Competencies</h2>
+                <div class="section-body">
+                    <div class="grid">
+                        <div class="card">
+                            <h3>Technical Culinary</h3>
+                            <p>Hot and cold kitchen, butchery, fine dining plating.</p>
+                        </div>
+                        <div class="card">
+                            <h3>Operational Excellence</h3>
+                            <p>HACCP, food safety, inventory, FIFO, costing.</p>
+                        </div>
+                        <div class="card">
+                            <h3>Leadership</h3>
+                            <p>Team leadership, training, profit and loss.</p>
+                        </div>
+                        <div class="card">
+                            <h3>Cuisine Specialisations</h3>
+                            <p>Arabic, international, all day dining, buffet.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
+        </section>
 
-            <div class="skill-card reveal">
-                <div class="skill-icon">🌍</div>
-                <h3>Cuisine Specializations</h3>
-                <p>Arabic & Middle Eastern Cuisine, International Cuisine, All Day Dining, High-Volume Buffet Service (500+ covers), Cloud Kitchen Operations</p>
-                <div class="skill-tags">
-                    <span class="tag">Arabic</span>
-                    <span class="tag">International</span>
-                    <span class="tag">Buffet</span>
-                    <span class="tag">Cloud Kitchen</span>
+        <!-- Chefs I worked with -->
+        <section id="chefs" class="band">
+            <div class="container">
+                <h2 class="section-head">Chefs I Worked With</h2>
+                <div class="section-body">
+                    <div class="chefs-grid">
+                        <figure class="chef">
+                            <img class="photo" src="gallery/chefs%20which%20i%20worked%20with/Chef%20DEEPAK.jpg" width="800" height="800" alt="Chef Deepak">
+                            <figcaption class="chef-name">Chef Deepak</figcaption>
+                        </figure>
+                        <figure class="chef">
+                            <img class="photo" src="gallery/chefs%20which%20i%20worked%20with/chef%20Devid%20Di%20Benimeo.jpg" width="800" height="800" alt="Chef Devid Di Benimeo">
+                            <figcaption class="chef-name">Chef Devid Di Benimeo</figcaption>
+                        </figure>
+                        <figure class="chef">
+                            <img class="photo" src="gallery/chefs%20which%20i%20worked%20with/Chef%20Jimmy%20Yoo.jpg" width="800" height="800" alt="Chef Jimmy Yoo">
+                            <figcaption class="chef-name">Chef Jimmy Yoo</figcaption>
+                        </figure>
+                        <figure class="chef">
+                            <img class="photo" src="gallery/chefs%20which%20i%20worked%20with/Chef%20Joao%20Garcia.jpg" width="800" height="800" alt="Chef Joao Garcia">
+                            <figcaption class="chef-name">Chef Joao Garcia</figcaption>
+                        </figure>
+                        <figure class="chef">
+                            <img class="photo" src="gallery/chefs%20which%20i%20worked%20with/Chef%20Nechwan%20Koukach.jpg" width="800" height="800" alt="Chef Nechwan Koukach">
+                            <figcaption class="chef-name">Chef Nechwan Koukach</figcaption>
+                        </figure>
+                        <figure class="chef">
+                            <img class="photo" src="gallery/chefs%20which%20i%20worked%20with/Chef%20Sebastian%20Torress.jpg" width="800" height="800" alt="Chef Sebastian Torress">
+                            <figcaption class="chef-name">Chef Sebastian Torress</figcaption>
+                        </figure>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Gallery Section -->
-    <section id="gallery" class="gallery">
-        <h2 class="section-title reveal">Culinary Gallery</h2>
-        <div class="gallery-grid">
-            <div class="gallery-item reveal">
-                <img src="images/emirates-palace.jpg" alt="Emirates Palace">
-                <div class="gallery-overlay">
-                    <h4>Emirates Palace Mandarin Oriental</h4>
-                    <p>Abu Dhabi | Current Position</p>
+        <!-- Gallery -->
+        <section id="gallery">
+            <div class="container">
+                <h2 class="section-head">Culinary Gallery</h2>
+                <div class="section-body">
+                    <div class="gallery-grid">
+                        <figure class="gallery-item">
+                            <img class="photo" src="images/emirates-palace.jpg" width="900" height="675" alt="Emirates Palace">
+                            <figcaption class="gallery-cap">Emirates Palace</figcaption>
+                        </figure>
+                        <figure class="gallery-item">
+                            <img class="photo" src="images/sand-koal.jpg" width="900" height="675" alt="Sand and Koal">
+                            <figcaption class="gallery-cap">Sand and Koal</figcaption>
+                        </figure>
+                        <figure class="gallery-item">
+                            <img class="photo" src="images/jumeirah-beach.jpg" width="900" height="675" alt="Jumeirah Beach Hotel">
+                            <figcaption class="gallery-cap">Jumeirah Beach</figcaption>
+                        </figure>
+                        <figure class="gallery-item">
+                            <img class="photo" src="images/oaks-ibn-battuta.jpg" width="900" height="675" alt="Oaks Ibn Battuta">
+                            <figcaption class="gallery-cap">Oaks Ibn Battuta</figcaption>
+                        </figure>
+                        <figure class="gallery-item">
+                            <img class="photo" src="images/movenpick.jpg" width="900" height="675" alt="Movenpick Hotel">
+                            <figcaption class="gallery-cap">Movenpick</figcaption>
+                        </figure>
+                        <figure class="gallery-item">
+                            <img class="photo" src="images/mandi-cuisine.jpg" width="900" height="675" alt="Mandi cuisine">
+                            <figcaption class="gallery-cap">Mandi, Kerala</figcaption>
+                        </figure>
+                        <figure class="gallery-item">
+                            <img class="photo" src="images/fine-dining-plating.jpg" width="800" height="455" alt="Fine dining plating">
+                            <figcaption class="gallery-cap">Fine dining plating</figcaption>
+                        </figure>
+                        <figure class="gallery-item">
+                            <img class="photo" src="images/luxury-dessert.jpg" width="900" height="675" alt="Luxury dessert">
+                            <figcaption class="gallery-cap">Gold leaf dessert</figcaption>
+                        </figure>
+                    </div>
                 </div>
             </div>
+        </section>
 
-            <div class="gallery-item reveal">
-                <img src="images/sand-koal.jpg" alt="Sand and Koal">
-                <div class="gallery-overlay">
-                    <h4>Sand & Koal Restaurant</h4>
-                    <p>Michelin Guide Listed</p>
+        <!-- Achievements -->
+        <section id="achievements">
+            <div class="container">
+                <h2 class="section-head">Career Achievements</h2>
+                <div class="section-body">
+                    <div class="ach-grid">
+                        <div class="card">
+                            <h3>Michelin Guide</h3>
+                            <p>Brigade at Sand and Koal, Emirates Palace.</p>
+                        </div>
+                        <div class="card">
+                            <h3>Entrepreneurial Resilience</h3>
+                            <p>Founded a profitable cloud kitchen during the pandemic.</p>
+                        </div>
+                        <div class="card">
+                            <h3>Rapid Promotion</h3>
+                            <p>Commis III to Commis II in five months.</p>
+                        </div>
+                        <div class="card">
+                            <h3>Independent Butchery</h3>
+                            <p>Sole responsibility for daily protein processing.</p>
+                        </div>
+                        <div class="card">
+                            <h3>Multi-Outlet Management</h3>
+                            <p>Three outlets co-managed before twenty one.</p>
+                        </div>
+                        <div class="card">
+                            <h3>Flawless Safety</h3>
+                            <p>Full compliance across seven plus years.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
+        </section>
 
-            <div class="gallery-item reveal">
-                <img src="images/jumeirah-beach.jpg" alt="Jumeirah Beach Hotel">
-                <div class="gallery-overlay">
-                    <h4>Jumeirah Beach Hotel</h4>
-                    <p>Dubai | 5-Star Luxury Resort</p>
+        <!-- Contact · close -->
+        <section id="contact" class="ink-band">
+            <div class="container">
+                <div class="contact-inner">
+                    <h2 class="section-head">Start the Enquiry</h2>
+                    <div class="section-body">
+                        <p>Seeking a Demi Chef de Partie role in ultra luxury UAE properties, ready to bring Michelin calibre discipline to your brigade.</p>
+                        <div class="contact-actions">
+                            <a class="btn btn--primary" href="mailto:chefanshid@gmail.com">Email me</a>
+                            <a class="btn btn--ghost" href="tel:+971569503813">Call me</a>
+                        </div>
+                    </div>
                 </div>
             </div>
+        </section>
+    </main>
 
-            <div class="gallery-item reveal">
-                <img src="images/oaks-ibn-battuta.jpg" alt="Oaks Ibn Battuta">
-                <div class="gallery-overlay">
-                    <h4>Oaks Ibn Battuta Gate Hotel</h4>
-                    <p>Dubai | Promotion in 5 Months</p>
-                </div>
-            </div>
-
-            <div class="gallery-item reveal">
-                <img src="images/movenpick.jpg" alt="Movenpick">
-                <div class="gallery-overlay">
-                    <h4>Movenpick Hotel</h4>
-                    <p>Dubai | Career Foundation</p>
-                </div>
-            </div>
-
-            <div class="gallery-item reveal">
-                <img src="images/mandi-cuisine.jpg" alt="Mandi Cuisine">
-                <div class="gallery-overlay">
-                    <h4>Traditional Mandi Cuisine</h4>
-                    <p>My Specialty | Whole Lamb/Chicken</p>
-                </div>
-            </div>
-
-            <div class="gallery-item reveal">
-                <img src="images/fine-dining-plating.webp" alt="Fine Dining Plating">
-                <div class="gallery-overlay">
-                    <h4>Fine Dining Plating</h4>
-                    <p>Michelin-Calibre Presentation</p>
-                </div>
-            </div>
-
-            <div class="gallery-item reveal">
-                <img src="images/luxury-dessert.jpg" alt="Gold Plating">
-                <div class="gallery-overlay">
-                    <h4>Luxury Dessert Finishing</h4>
-                    <p>Gold Leaf & Artistic Detail</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Achievements -->
-    <section id="achievements" class="achievements">
-        <h2 class="section-title reveal">Career Achievements</h2>
-        <div class="achievements-grid">
-            <div class="achievement-card reveal">
-                <div class="achievement-icon">⭐</div>
-                <div class="achievement-content">
-                    <h3>Michelin Guide Appointment</h3>
-                    <p>Appointed to kitchen brigade of Sand & Koal at Emirates Palace Mandarin Oriental — one of UAE's most prestigious Michelin Guide restaurants, recognizing technical excellence and reliability.</p>
-                </div>
-            </div>
-
-            <div class="achievement-card reveal">
-                <div class="achievement-icon">🚀</div>
-                <div class="achievement-content">
-                    <h3>Entrepreneurial Resilience</h3>
-                    <p>Founded and operated successful cloud kitchen during COVID-19 pandemic, generating $3K+ monthly revenue when most chefs remained idle — demonstrated business ownership and initiative.</p>
-                </div>
-            </div>
-
-            <div class="achievement-card reveal">
-                <div class="achievement-icon">📈</div>
-                <div class="achievement-content">
-                    <h3>Rapid Promotion</h3>
-                    <p>Promoted from Commis III to Commis II within 5 months at Oaks Ibn Battuta — exceptional recognition for outstanding performance and reliability during post-COVID recovery.</p>
-                </div>
-            </div>
-
-            <div class="achievement-card reveal">
-                <div class="achievement-icon">🥩</div>
-                <div class="achievement-content">
-                    <h3>Independent Butchery Operations</h3>
-                    <p>Operated butchery section as sole responsibility at Commis level — rare high-trust assignment with zero supervision required, processing 80-100kg protein daily.</p>
-                </div>
-            </div>
-
-            <div class="achievement-card reveal">
-                <div class="achievement-icon">🏆</div>
-                <div class="achievement-content">
-                    <h3>Multi-Outlet Management Before 21</h3>
-                    <p>Co-managed 3-outlet family restaurant brand before age 21 — rare early exposure to multi-site operations and P&L management in Bangalore, India.</p>
-                </div>
-            </div>
-
-            <div class="achievement-card reveal">
-                <div class="achievement-icon">✅</div>
-                <div class="achievement-content">
-                    <h3>Flawless Safety Record</h3>
-                    <p>Maintained 100% HACCP and food safety compliance record with zero reported incidents across 7+ years and 5 luxury properties — unwavering commitment to standards.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <h2 class="section-title reveal">Let's Create Culinary Magic</h2>
-        <p style="color: #aaa; max-width: 600px; margin: 0 auto 40px; line-height: 1.8; font-size: 1.1rem;" class="reveal">
-            Seeking Demi Chef de Partie opportunities in ultra-luxury UAE properties. Ready to bring Michelin-calibre discipline, technical excellence, and leadership to your kitchen brigade.
-        </p>
-        
-        <div class="contact-info reveal">
-            <div class="contact-item">
-                <div class="icon">📱</div>
-                <a href="tel:+971569503813">+971 56 950 3813</a>
-            </div>
-            <div class="contact-item">
-                <div class="icon">📧</div>
-                <a href="mailto:chefanshid@gmail.com">chefanshid@gmail.com</a>
-            </div>
-            <div class="contact-item">
-                <div class="icon">📍</div>
-                <span>Dubai, UAE</span>
-            </div>
-            <div class="contact-item">
-                <div class="icon">💼</div>
-                <a href="https://linkedin.com/in/chef-anshid-b89356322" target="_blank">LinkedIn Profile</a>
-            </div>
-        </div>
-
-        <div class="social-links reveal">
-            <a href="https://linkedin.com/in/chef-anshid-b89356322" target="_blank" title="LinkedIn">in</a>
-            <a href="mailto:chefanshid@gmail.com" title="Email">@</a>
-            <a href="tel:+971569503813" title="Phone">📞</a>
-        </div>
-    </section>
-
-    <!-- Footer -->
+    <!-- Footer · statement -->
     <footer>
-        <p>© 2025 Muhammed Ansheed. All Rights Reserved. | Crafted with 🔥 & Precision</p>
+        <p>© 2026 Chef Ansheed</p>
     </footer>
 
+    <!-- Food gallery lightbox · gallery/foods -->
+    <div class="lightbox" id="food-lightbox" hidden role="dialog" aria-modal="true" aria-label="Food gallery">
+        <div class="lightbox-panel">
+            <div class="lightbox-head">
+                <div class="lightbox-bar">
+                    <p class="lightbox-title">The plate archive</p>
+                    <p class="lightbox-count"><span id="food-count">0</span> plates</p>
+                </div>
+                <button type="button" class="btn btn--primary lightbox-close" id="food-lightbox-close" aria-label="Close food gallery">Close</button>
+            </div>
+            <div class="lightbox-grid" id="food-lightbox-grid"></div>
+        </div>
+    </div>
+
     <script>
-        // Generate particles
-        const particlesContainer = document.getElementById('particles');
-        for (let i = 0; i < 50; i++) {
-            const particle = document.createElement('div');
-            particle.className = 'particle';
-            particle.style.left = Math.random() * 100 + '%';
-            particle.style.animationDelay = Math.random() * 15 + 's';
-            particle.style.animationDuration = (15 + Math.random() * 10) + 's';
-            particlesContainer.appendChild(particle);
-        }
+        (function () {
+            var openBtn = document.getElementById('open-food-gallery');
+            var lightbox = document.getElementById('food-lightbox');
+            var closeBtn = document.getElementById('food-lightbox-close');
+            var grid = document.getElementById('food-lightbox-grid');
+            if (!openBtn || !lightbox || !grid) return;
 
-        // Scroll animations
-        gsap.registerPlugin(ScrollTrigger);
+            var foods = [
+                '00350682-b10c-476b-a4c1-474cdb723f45.jpg',
+                '02d14461-23e8-4e40-90ac-a2dd91a829e2.jpg',
+                '0a0decab-e457-489c-bca7-e7441c83e246.jpg',
+                '10e0affd-2557-47b0-8056-adc7e870b8ed.jpg',
+                '22c82e16-7d4c-47ab-9538-2828daf6b04e.jpg',
+                '2cb8584b-e681-461f-90d6-85c8ffe2aa83.jpg',
+                '37e1abc3-2761-49f4-9cf5-7c352281ede2.jpg',
+                '43477d19-8942-460b-8774-7d4d268607ea.jpg',
+                '4eb610e9-8b10-46b5-94e0-fd2c9153e354.jpg',
+                '51838979-7fe8-4f17-b8bb-617bfac59e9a.jpg',
+                '54447b5b-53e7-47bd-b723-409592470736.jpg',
+                '5ead2950-85b8-4df6-a8e8-9388c312c976.jpg',
+                '619aec94-63b7-4583-b130-36fb2618943a.jpg',
+                '66a8ee8b-b10e-4532-8deb-256f892cbc66.jpg',
+                '70bdccf0-c6b3-4182-b880-bd5f1bf7e024.jpg',
+                '7e3da4d2-05ef-45e8-871a-2313ec702c6d.jpg',
+                '7e5ed649-275f-41b0-b18b-3144f1459aac.jpg',
+                '86b2d2f7-4950-415a-9c72-959b87d4a42e.jpg',
+                '88092f13-6445-4543-a8ba-bf4bc04f3315.jpg',
+                '9a6535f0-62bb-4c1d-bf36-aa3d85e37daf.jpg',
+                '9fc72200-479c-4811-8c74-65a4ef9f7f0c.jpg',
+                'a36ec43a-0d0c-4ba4-b4fc-59914c9bf84e.jpg',
+                'a7309547-1b35-49b6-9589-49846ae6c988.jpg',
+                'a82039de-d27b-4b53-b860-62bfa5b2e454.jpg',
+                'bdaf860a-19f7-41ac-95d6-a9057b71c6e8.jpg',
+                'c4abdf04-0029-4b84-b093-f8cb11e11673.jpg',
+                'd2b83bc3-d524-4be5-82d9-d82eb2ea6f1f.jpg',
+                'd63841e7-53db-497d-983f-407d17014422.jpg',
+                'de1ed4f4-0bf5-4d68-a9f0-e4e10b45ceb2.jpg',
+                'e759ad18-b09f-4b9d-bb2f-56e8e8da43a4.jpg',
+                'ee6557fe-d35a-4e5f-b324-d15283c48de5.jpg',
+                'f2779cb8-6014-49e0-be3e-0a40ed8dd658.jpg',
+                'f7760663-1e77-4a6d-9b7e-f217f7ea396e.jpg',
+                '0E6EADB3-7DD4-48FA-9BBD-E3D7BEEC4981.JPG',
+                '8bc8f0d1-b5c2-4956-8553-1ee6e7ee6a3e.JPG',
+                '9473897B-55C6-4610-BB00-C61A12C5CD4E.JPG',
+                'f93d63fe-21c6-4aa5-b981-5945fd8a8f6b.JPG',
+                'FC90095A-C946-4648-A8EA-9740C008B3D2.JPG',
+                'IMG_7979.JPG',
+                'WhatsApp Image 2026-11-20 at 9.41.35 PM.jpeg',
+                'WhatsApp Image 2026-11-20 at 9.41.35 PM (1).jpeg',
+                'WhatsApp Image 2026-11-20 at 9.41.49 PM.jpeg',
+                'WhatsApp Image 2026-11-20 at 9.41.49 PM (1).jpeg',
+                'WhatsApp Image 2026-11-20 at 9.41.49 PM (2).jpeg',
+                'WhatsApp Image 2026-11-20 at 9.41.49 PM (3).jpeg',
+                'WhatsApp Image 2026-11-20 at 9.41.49 PM (4).jpeg',
+                'WhatsApp Image 2026-11-20 at 9.41.49 PM (5).jpeg',
+                'WhatsApp Image 2026-11-20 at 9.41.49 PM (6).jpeg',
+                'WhatsApp Image 2026-11-20 at 9.41.49 PM (7).jpeg',
+                'WhatsApp Image 2026-11-20 at 9.41.49 PM (8).jpeg',
+                'WhatsApp Image 2026-11-20 at 9.41.49 PM (9).jpeg',
+                'WhatsApp Image 2026-11-20 at 9.41.49 PM (10).jpeg',
+                'WhatsApp Image 2026-11-20 at 9.41.49 PM (11).jpeg',
+                'WhatsApp Image 2026-11-20 at 9.41.49 PM (12).jpeg',
+                'WhatsApp Image 2026-11-20 at 9.41.49 PM (13).jpeg',
+                'WhatsApp Image 2026-11-20 at 9.41.49 PM (14).jpeg',
+                'WhatsApp Image 2026-11-20 at 9.41.49 PM (15).jpeg',
+                'WhatsApp Image 2026-11-20 at 9.41.49 PM (16).jpeg',
+                'WhatsApp Image 2026-11-20 at 9.41.49 PM (17).jpeg',
+                'WhatsApp Image 2026-11-20 at 9.41.50 PM.jpeg',
+                'WhatsApp Image 2026-11-20 at 9.41.50 PM (1).jpeg',
+                'WhatsApp Image 2026-11-20 at 9.41.50 PM (2).jpeg',
+                'WhatsApp Image 2026-11-20 at 9.41.50 PM (3).jpeg',
+                'WhatsApp Image 2026-11-20 at 9.41.50 PM (4).jpeg',
+                'WhatsApp Image 2026-11-20 at 9.41.50 PM (5).jpeg',
+                'WhatsApp Image 2026-11-20 at 9.41.50 PM (6).jpeg',
+                'WhatsApp Image 2026-11-20 at 9.41.50 PM (7).jpeg',
+                'WhatsApp Image 2026-11-20 at 9.41.50 PM (8).jpeg',
+                'WhatsApp Image 2026-11-20 at 9.41.50 PM (9).jpeg',
+                'WhatsApp Image 2026-11-20 at 9.41.50 PM (10).jpeg',
+                'WhatsApp Image 2026-11-20 at 9.41.50 PM (11).jpeg',
+                'WhatsApp Image 2026-11-20 at 9.41.50 PM (12).jpeg',
+                'WhatsApp Image 2026-11-20 at 9.41.50 PM (13).jpeg',
+                'WhatsApp Image 2026-11-20 at 9.41.50 PM (14).jpeg',
+                'WhatsApp Image 2026-11-20 at 9.41.50 PM (15).jpeg',
+                'WhatsApp Image 2026-11-20 at 9.41.50 PM (16).jpeg',
+                'WhatsApp Image 2026-11-20 at 9.41.50 PM (17).jpeg',
+                'WhatsApp Image 2026-11-20 at 9.41.50 PM (18).jpeg',
+                'WhatsApp Image 2026-11-20 at 9.41.50 PM (19).jpeg',
+                'WhatsApp Image 2026-11-20 at 9.41.50 PM (20).jpeg',
+                'WhatsApp Image 2026-11-20 at 9.41.50 PM (21).jpeg',
+                'WhatsApp Image 2026-11-20 at 9.41.50 PM (22).jpeg',
+                'WhatsApp Image 2026-11-20 at 9.41.50 PM (23).jpeg',
+                'WhatsApp Image 2026-11-20 at 9.41.50 PM (24).jpeg',
+                'WhatsApp Image 2026-11-20 at 9.41.50 PM (25).jpeg',
+                'WhatsApp Image 2026-11-20 at 9.41.50 PM (26).jpeg',
+                'WhatsApp Image 2026-11-20 at 9.41.50 PM (27).jpeg',
+                'WhatsApp Image 2026-11-20 at 9.41.50 PM (28).jpeg',
+                'WhatsApp Image 2026-11-20 at 9.41.50 PM (29).jpeg'
+            ];
 
-        // Reveal animations
-        const revealElements = document.querySelectorAll('.reveal');
-        revealElements.forEach(element => {
-            gsap.fromTo(element, 
-                { opacity: 0, y: 50 },
-                {
-                    opacity: 1,
-                    y: 0,
-                    duration: 1,
-                    ease: "power3.out",
-                    scrollTrigger: {
-                        trigger: element,
-                        start: "top 85%",
-                        toggleActions: "play none none reverse"
-                    }
-                }
-            );
-        });
-
-        // Smooth scroll for navigation
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
-                });
+            var frag = document.createDocumentFragment();
+            foods.forEach(function (name) {
+                var fig = document.createElement('figure');
+                fig.className = 'gallery-item';
+                var img = document.createElement('img');
+                img.className = 'photo';
+                img.src = 'gallery/foods/' + name;
+                img.alt = 'Food photograph';
+                img.width = 900;
+                img.height = 675;
+                img.loading = 'lazy';
+                fig.appendChild(img);
+                frag.appendChild(fig);
             });
-        });
+            grid.appendChild(frag);
+            var countEl = document.getElementById('food-count');
+            if (countEl) countEl.textContent = String(foods.length);
 
-        // Parallax effect for hero
-        window.addEventListener('scroll', () => {
-            const scrolled = window.pageYOffset;
-            const hero = document.querySelector('.hero');
-            hero.style.transform = `translateY(${scrolled * 0.5}px)`;
-        });
-
-        // Interactive hover effects for skill cards
-        document.querySelectorAll('.skill-card').forEach(card => {
-            card.addEventListener('mouseenter', () => {
-                gsap.to(card, { scale: 1.05, duration: 0.3 });
+            function open() {
+                lightbox.hidden = false;
+                document.body.style.overflow = 'hidden';
+            }
+            function close() {
+                lightbox.hidden = true;
+                document.body.style.overflow = '';
+            }
+            openBtn.addEventListener('click', open);
+            closeBtn.addEventListener('click', close);
+            lightbox.addEventListener('click', function (event) {
+                if (event.target === lightbox) close();
             });
-            card.addEventListener('mouseleave', () => {
-                gsap.to(card, { scale: 1, duration: 0.3 });
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape' && !lightbox.hidden) close();
             });
-        });
-
-        // Timeline animation
-        gsap.utils.toArray('.timeline-item').forEach((item, i) => {
-            gsap.from(item, {
-                opacity: 0,
-                x: i % 2 === 0 ? -50 : 50,
-                duration: 1,
-                scrollTrigger: {
-                    trigger: item,
-                    start: "top 80%",
-                }
-            });
-        });
-
-        // Gallery hover zoom
-        document.querySelectorAll('.gallery-item').forEach(item => {
-            item.addEventListener('click', () => {
-                // Create lightbox effect
-                const img = item.querySelector('img').src;
-                const lightbox = document.createElement('div');
-                lightbox.style.cssText = `
-                    position: fixed;
-                    top: 0;
-                    left: 0;
-                    width: 100%;
-                    height: 100%;
-                    background: rgba(0,0,0,0.9);
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    z-index: 10000;
-                    cursor: pointer;
-                `;
-                lightbox.innerHTML = `<img src="${img}" style="max-width: 90%; max-height: 90%; border-radius: 10px; border: 3px solid #D4AF37;">`;
-                lightbox.onclick = () => lightbox.remove();
-                document.body.appendChild(lightbox);
-            });
-        });
-
-        // Counter animation for stats
-        const stats = document.querySelectorAll('.stat-number');
-        stats.forEach(stat => {
-            const target = parseInt(stat.textContent);
-            gsap.from(stat, {
-                textContent: 0,
-                duration: 2,
-                ease: "power1.out",
-                snap: { textContent: 1 },
-                scrollTrigger: {
-                    trigger: stat,
-                    start: "top 85%",
-                }
-            });
-        });
+        })();
     </script>
 </body>
 </html>
