@@ -36,13 +36,19 @@
             scrollbar-color: var(--color-accent) var(--color-paper);
         }
 
-        /* ---------- Atmosphere · measured grid ground ---------- */
+        /* ---------- Atmosphere · house ground ---------- */
         body {
             background-color: var(--color-paper);
-            background-image:
-                linear-gradient(color-mix(in oklab, var(--color-ink) 4%, transparent) var(--rule-hair), transparent var(--rule-hair)),
-                linear-gradient(90deg, color-mix(in oklab, var(--color-ink) 4%, transparent) var(--rule-hair), transparent var(--rule-hair));
-            background-size: 96px 96px;
+        }
+        body::before {
+            content: "";
+            position: fixed;
+            inset: -6%;
+            z-index: -1;
+            background: url("images/chef-ground.jpg") center 42% / cover no-repeat;
+            filter: blur(4px) saturate(0.95);
+            opacity: 0.18;
+            pointer-events: none;
         }
 
         /* ---------- Navigation · masthead ---------- */
@@ -387,32 +393,6 @@
             aspect-ratio: 4 / 3;
             object-fit: cover;
         }
-        .card-plaque {
-            margin-block-end: var(--space-md);
-            aspect-ratio: 4 / 3;
-            display: grid;
-            place-content: center;
-            justify-items: center;
-            gap: var(--space-md);
-            padding: var(--space-lg);
-            text-align: center;
-            background: var(--color-ink);
-            color: var(--color-paper);
-            border: var(--rule-hair) solid var(--color-ink);
-        }
-        .card-plaque svg {
-            width: 4rem;
-            height: auto;
-            color: var(--color-accent);
-        }
-        .card-plaque p {
-            margin: 0;
-            font-family: var(--font-display);
-            font-weight: 700;
-            font-size: var(--text-2xl);
-            line-height: 1.1;
-            text-wrap: balance;
-        }
 
         /* ---------- Own restaurants ---------- */
         .own-grid {
@@ -421,17 +401,27 @@
             gap: var(--gap-columns);
             align-items: start;
         }
-
         /* ---------- Upcoming ---------- */
         .upcoming-grid {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns: minmax(0, 1fr);
             gap: var(--gap-columns);
         }
-        .upcoming-menu {
-            max-width: 26rem;
-            margin-block-start: var(--space-2xl);
-            margin-inline: auto;
+        .upcoming-card {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr);
+            align-items: center;
+            gap: var(--space-lg);
+            max-width: 46rem;
+        }
+        .upcoming-mark {
+            width: 4rem;
+            height: auto;
+            margin: 0;
+            color: var(--color-accent);
+        }
+        .upcoming-card h3 {
+            margin-block-end: var(--space-xs);
         }
 
         /* ---------- Chefs ---------- */
@@ -932,7 +922,7 @@
                 <path d="M14 31h28"></path>
             </svg>
             <p class="creed-quote"><span class="mark" aria-hidden="true">&ldquo;</span>Good food<span class="mark">.</span> Good mood<span class="mark">.</span> Great day<span class="mark">.</span><span class="mark" aria-hidden="true">&rdquo;</span></p>
-            <p class="creed-note">The standard behind Taza Tawa, Bayt Al Bites, Haji Ali and Belgium Fries.</p>
+            <p class="creed-note">The standard behind Taza Tawa, Bayt Al Bites and Belgium Fries.</p>
         </div>
     </section>
 
@@ -946,19 +936,13 @@
                             <img class="photo" src="gallery/properties/TAZA%20TAWA.png" width="1200" height="900" alt="Taza Tawa restaurant frontage">
                             <h3>Taza Tawa</h3>
                             <p class="work-line">Own restaurant, Bangalore, 2015 to 2018</p>
-                            <p>Family brand across three outlets, co-managed before professional kitchens.</p>
+                            <p>Family brand, three outlets, co-managed before professional kitchens.</p>
                         </article>
                         <article class="card">
-                            <div class="card-plaque">
-                                <svg viewBox="0 0 64 44" role="presentation" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M14 32c-6 0-10-4-10-9s5-9 11-8c1-6 7-9 13-9s12 3 13 9c6-1 11 3 11 8s-4 9-10 9v4H14z"></path>
-                                    <path d="M14 31h28"></path>
-                                </svg>
-                                <p>Good food. Good mood. Great day.</p>
-                            </div>
+                            <img class="photo" src="gallery/properties/bayt-al-bites-front.jpg" width="1200" height="900" alt="Bayt al Bites shopfront sign, Al Hail South, Muscat">
                             <h3>Bayt Al Bites</h3>
-                            <p class="work-line">Own restaurant</p>
-                            <p>One of my own brands, built and run alongside the brigade.</p>
+                            <p class="work-line">Own restaurant, Al Hail South, Muscat</p>
+                            <p>Built and run alongside the brigade.</p>
                         </article>
                     </div>
                 </div>
@@ -971,17 +955,16 @@
                 <h2 class="section-head">In Development</h2>
                 <div class="section-body">
                     <div class="upcoming-grid">
-                        <article class="card">
-                            <h3>Haji Ali</h3>
-                            <p class="work-line">Upcoming restaurant</p>
+                        <article class="card upcoming-card">
+                            <svg class="upcoming-mark" viewBox="0 0 64 44" role="presentation" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 32c-6 0-10-4-10-9s5-9 11-8c1-6 7-9 13-9s12 3 13 9c6-1 11 3 11 8s-4 9-10 9v4H14z"></path>
+                                <path d="M14 31h28"></path>
+                            </svg>
+                            <div>
+                                <h3>Belgium Fries</h3>
+                                <p class="work-line">Upcoming restaurant, Kobra, Muscat, Oman</p>
+                            </div>
                         </article>
-                        <article class="card">
-                            <h3>Belgium Fries</h3>
-                            <p class="work-line">Upcoming restaurant</p>
-                        </article>
-                    </div>
-                    <div class="upcoming-menu">
-                        <img class="photo" src="gallery/properties/Upcoming%20project%20menu.jpg" width="1200" height="900" alt="Menu for the upcoming restaurants">
                     </div>
                 </div>
             </div>
@@ -1129,7 +1112,7 @@
                     <div class="ach-grid">
                         <div class="card">
                             <h3>Michelin Guide</h3>
-                            <p>Brigade at Sand and Koal, Emirates Palace.</p>
+                            <p>Brigade at Sand and Koal.</p>
                         </div>
                         <div class="card">
                             <h3>Entrepreneurial Resilience</h3>
